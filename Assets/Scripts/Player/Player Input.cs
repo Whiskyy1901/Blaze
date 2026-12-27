@@ -11,12 +11,12 @@ public class PlayerInput : MonoBehaviour
     private bool _isShootHeld;
     private bool _isShootPressed;
     private InputAction _dashAction;
-    private bool _isDashPresses;
+    private bool _isDashPressed;
     
     public Vector2 MoveInput => _moveInput;
     public bool IsShootHeld => _isShootHeld;
     public bool IsShootPressed => _isShootPressed;
-    public bool IsDashPresses => _isDashPresses;
+    public bool IsDashPressed => _isDashPressed;
 
     private void Awake()
     {
@@ -34,6 +34,6 @@ public class PlayerInput : MonoBehaviour
         _moveInput = _moveAction.ReadValue<Vector2>();
         _isShootHeld = _shootAction.IsInProgress();
         _isShootPressed = _shootAction.WasPressedThisFrame();
-        _isDashPresses = _dashAction.WasPressedThisFrame();
+        _isDashPressed = _dashAction.WasPressedThisFrame();
     }
 }
