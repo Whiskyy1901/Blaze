@@ -35,6 +35,11 @@
             {
                 _timeSinceLastDash = 0;
                 StartCoroutine(Dash(_input.MoveInput.normalized * _dashForce, _dashDuration));
+            } 
+            else if (_input.IsDashPressed && _timeSinceLastDash >= _dashCooldown && _input.MoveInput == Vector2.zero)
+            {
+                _timeSinceLastDash = 0;
+                StartCoroutine(Dash(Vector2.down * _dashForce, _dashDuration));
             }
         }
 
