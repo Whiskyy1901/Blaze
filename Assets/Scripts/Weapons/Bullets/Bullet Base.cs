@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public abstract class Bullet: MonoBehaviour
+public abstract class BulletBase: MonoBehaviour
 {
     [SerializeField] protected float _damage = 1f;
     [SerializeField] protected float _moveSpeed = 5f;
@@ -23,6 +23,12 @@ public abstract class Bullet: MonoBehaviour
         }
         if (_currentPierceCount >= _maxPierceCount)
             LastSequence();
+    }
+
+    public void UpdateProperties(float speed, float damage)
+    {
+        _damage = damage;
+        _moveSpeed = speed;
     }
 
     protected abstract void LastSequence();
